@@ -1,0 +1,146 @@
+/* assets/css/tutorial.css */
+
+/* Never let the Tutorials heading/caption hide behind the fixed navbar */
+#tutorial { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* Prevent background page scroll when the video modal is open */
+body.modal-open { overflow: hidden; }
+
+/* ====== Section shell ====== */
+.tutorials { padding: 5rem 1rem; position: relative; z-index: 10; }
+.tutorials .container { max-width: 1200px; margin: 0 auto; }
+
+/* ====== Head ====== */
+.tut-head { text-align: center; margin-bottom: 2rem; position: relative; z-index: 1; }
+.tut-h2 { font-weight: 800; font-size: clamp(1.75rem, 2.4vw, 2.5rem); }
+.tut-sub { color: var(--text-color-muted); margin-top: .25rem; }
+
+/* ====== Featured ====== */
+.tut-feature {
+  display: grid; gap: 1.25rem;
+  grid-template-columns: 1fr;
+  margin: 1.5rem 0 2rem;
+}
+@media (min-width:1024px){
+  .tut-feature { grid-template-columns: 1.4fr 1fr; align-items: center; }
+}
+.tut-feature-media {
+  aspect-ratio: 16/9;
+  width: 100%; border-radius: 1rem; overflow: hidden; position: relative;
+  background: radial-gradient(60% 80% at 50% 50%, rgba(59,130,246,.25), rgba(0,0,0,.35) 70%);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.tut-feature-gradient {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(40% 60% at 50% 50%, rgba(59,130,246,.25), transparent 70%);
+  filter: blur(16px);
+}
+.tut-feature-play {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 2.5rem; color: #fff;
+}
+.tut-feature-play i {
+  width: 64px; height: 64px; border-radius: 9999px; display: grid; place-items: center;
+  background: linear-gradient(135deg,#1E53A8,#0A2A5B);
+  box-shadow: 0 12px 30px -14px rgba(30,83,168,.6);
+}
+.tut-feature-body .tut-badge {
+  background: #dbeafe; color: #0f172a; border-radius: 9999px;
+  padding: .25rem .6rem; font-weight: 700; font-size: .75rem; display: inline-block;
+}
+.tut-feature-title { margin: .5rem 0 .25rem; font-weight: 800; font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
+.tut-feature-desc { color: var(--text-color-muted); margin-bottom: .75rem; }
+
+/* Featured actions – polished, consistent buttons */
+.tut-feature-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.tut-feature-actions .tut-feature-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .65rem 1rem; line-height: 1; border-radius: .6rem;
+  min-height: 42px; font-weight: 700;
+}
+.tut-feature-actions .btn-primary {
+  background-image: linear-gradient(to right,#1E53A8,#0A2A5B); color: #fff;
+  box-shadow: 0 10px 20px -12px rgba(30,83,168,.55);
+  transition: transform .15s ease;
+}
+.tut-feature-actions .btn-primary:hover { transform: translateY(-1px); }
+.tut-feature-actions .btn-secondary {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--text-color);
+}
+html[data-theme="light"] .tut-feature-actions .btn-secondary {
+  background: transparent; border-color: #2D3748;
+}
+
+/* ====== Filter chips ====== */
+.tut-filters { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0 1rem; }
+.tut-chip {
+  background: rgba(255,255,255,.06); color: var(--text-color);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9999px; padding: .4rem .8rem; font-weight: 700; font-size: .85rem;
+  transition: background-color .2s ease, transform .2s ease, border-color .2s ease;
+}
+.tut-chip:hover { transform: translateY(-2px); }
+.tut-chip.is-active { background: rgba(59,130,246,.2); border-color: rgba(59,130,246,.6); }
+
+/* ====== Grid ====== */
+.tut-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width:640px){ .tut-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width:1024px){ .tut-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+.tut-card {
+  background: var(--card-bg, rgba(255,255,255,.05));
+  border: 1px solid var(--card-border, rgba(255,255,255,.12));
+  border-radius: 1rem; overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+html[data-theme="light"] .tut-card {
+  --card-bg: rgba(245,245,247,1);
+  --card-border: rgba(45,55,72,.15);
+}
+.tut-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px -18px rgba(0,0,0,.4); }
+
+.tut-thumb {
+  position: relative; aspect-ratio: 16/9; width: 100%; overflow: hidden; display: block;
+  background: radial-gradient(60% 80% at 50% 50%, rgba(59,130,246,.25), rgba(0,0,0,.35) 70%);
+}
+.tut-thumb-gradient {
+  position: absolute; inset: 0;
+  background: radial-gradient(35% 55% at 50% 50%, rgba(59,130,246,.25), transparent 70%);
+  filter: blur(10px);
+}
+.tut-play { position: absolute; inset: 0; display: grid; place-items: center; }
+.tut-play i {
+  width: 48px; height: 48px; border-radius: 9999px; display: grid; place-items: center;
+  background: linear-gradient(135deg,#1E53A8,#0A2A5B); color: #fff;
+  box-shadow: 0 12px 30px -14px rgba(30,83,168,.6);
+}
+.tut-duration {
+  position: absolute; right: .5rem; bottom: .5rem;
+  background: rgba(0,0,0,.6); color: #fff; padding: .25rem .5rem;
+  font-size: .75rem; border-radius: .4rem;
+}
+
+.tut-body { padding: .75rem .9rem 1rem; }
+.tut-meta { display: flex; align-items: center; gap: .4rem; color: var(--text-color-muted); font-size: .85rem; }
+.tut-badge { background: #dbeafe; color: #0f172a; border-radius: 9999px; padding: .15rem .5rem; font-weight: 700; font-size: .7rem; }
+.tut-dot { opacity: .6; }
+.tut-title { margin-top: .25rem; font-weight: 700; line-height: 1.25; }
+
+/* ====== Video Modal ====== */
+.video-modal { position: fixed; inset: 0; display: none; z-index: 6000; }
+.video-modal.is-open { display: block; }
+.video-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(2px); }
+.video-dialog { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; }
+.video-frame-wrap {
+  width: min(100%, 960px); aspect-ratio: 16/9; background: #000;
+  border-radius: .75rem; overflow: hidden; position: relative; z-index: 1;
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+.video-close {
+  position: absolute; top: 1rem; right: 1rem; z-index: 2; /* above iframe */
+  width: 42px; height: 42px; border-radius: 9999px; display: grid; place-items: center;
+  background: rgba(0,0,0,.45); color: #fff; border: 1px solid rgba(255,255,255,.2);
+}

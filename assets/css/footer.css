@@ -1,0 +1,92 @@
+/* --- 7. FOOTER STYLES --- */
+
+/* Theme-aware variables for the footer */
+html[data-theme="dark"] .site-footer {
+  --footer-bg: #0A0A0A;                     /* dark background */
+  --footer-border: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="light"] .site-footer {
+  --footer-bg: #FFFFFF;                     /* light background */
+  --footer-border: rgba(45, 55, 72, 0.15);
+}
+
+.site-footer {
+  background-color: var(--footer-bg);       /* <-- use theme var */
+  color: var(--text-color-muted);
+  padding: 4rem 1rem;
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--footer-border);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+  }
+}
+
+.footer-column h4 {
+  color: var(--text-color);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-links a {
+  color: var(--text-color-muted);
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #007BFF;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 3rem auto 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--footer-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-socials a {
+  font-size: 1.5rem;
+  color: var(--text-color-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-socials a:hover {
+  color: #007BFF;
+  transform: scale(1.1);
+}

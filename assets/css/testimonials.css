@@ -1,0 +1,47 @@
+/* --- Testimonials Styles --- */
+.testimonials-section { padding: 6rem 1rem; }
+
+.testimonials-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (min-width: 768px){ .testimonials-grid{ grid-template-columns: repeat(3,1fr); } }
+
+.testimonial-card{
+  background-color: var(--card-bg, rgba(30, 30, 30, 0.5));
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.2));
+  border-radius: 1rem;
+  overflow:hidden;
+
+  /* compose scroll + hover like other cards */
+  --reveal-y: 0px; --reveal-scale: 1;
+  --hover-y: 0px;  --hover-scale: 1;
+  transform: translateY(calc(var(--reveal-y) + var(--hover-y)))
+             scale(calc(var(--reveal-scale) * var(--hover-scale)));
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  will-change: transform, box-shadow;
+
+  box-shadow: 0 12px 28px -20px rgba(0,0,0,.35);
+}
+html[data-theme="light"] .testimonial-card{
+  --card-bg: rgba(255,255,255,0.5);
+  --card-border: rgba(45,55,72,0.2);
+}
+
+.testimonial-card:hover, .testimonial-card:focus-within{
+  --hover-y: -8px;
+  --hover-scale: 1.03;
+  box-shadow: 0 28px 60px -24px rgba(0,0,0,.45);
+  border-color: #007BFF;
+}
+
+.t-card-body{ padding: 1.5rem; display:flex; flex-direction:column; gap: 1rem; }
+.t-head{ display:flex; align-items:center; gap: .75rem; }
+.t-avatar{ width: 48px; height:48px; border-radius:999px; object-fit:cover; }
+.t-name{ color: var(--text-color); font-weight: 700; }
+.t-role{ color: var(--text-color-muted); font-size: .9rem; }
+.t-quote{ color: var(--text-color); line-height: 1.6; }

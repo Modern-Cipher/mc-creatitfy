@@ -1,0 +1,87 @@
+/* --- 3. HERO SECTION STYLES --- */
+
+/* Paragraph under the title */
+.hero-paragraph{
+  color: var(--text-color-muted);
+  transition: color 0.5s ease;
+  max-width: 62ch;
+  margin-inline: auto;
+  margin-top: clamp(16px, 2.2vw, 28px);
+  line-height: 1.75;
+}
+
+/* Brand (CREAT + logo + TFY) in one line */
+.hero-title{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* slightly smaller base gap so di “hiwalay” tingnan */
+  gap: clamp(4px, 1.5vw, 15px);
+  font-size: clamp(56px, 14vw, 300px);
+  line-height: .85;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  letter-spacing: -0.01em;
+  overflow: visible;
+}
+
+/* gradient shine text */
+.text-clip-animated{
+  display: inline-block;
+  background-image: linear-gradient(-75deg, var(--text-clip-dark, #222) 30%, var(--text-clip-light, #fff) 50%, var(--text-clip-dark, #222) 70%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text; background-clip: text;
+  animation: textShine 5s linear infinite;
+}
+html[data-theme="light"] .text-clip-animated{
+  --text-clip-light: #333;
+  --text-clip-dark: #e0e0e0;
+}
+@keyframes textShine{ to{ background-position: 200% center; } }
+
+/* keep the logo perfectly aligned inside the row */
+.hero-logo{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0; /* remove extra baseline space */
+
+  /* 🔧 pull the two Ts closer to the logo */
+  margin-left: -0.04em;
+  margin-right: -0.1em;
+}
+
+/* Bigger logo on larger screens (text size unchanged) */
+.hero-model-image{
+  height: 1.05em;           /* base/mobile */
+  width: auto;
+  display: inline-block;
+  vertical-align: -0.05em;  /* tiny optical alignment */
+  filter: drop-shadow(0 0 35px rgba(255,255,255,0.35));
+}
+
+/* scale the logo + tighten spacing progressively on wider screens */
+@media (min-width: 768px){
+  .hero-model-image{ height: 1.20em; }
+  .hero-logo{ margin-left: -0.06em; margin-right: -0.06em; }
+}
+@media (min-width: 1024px){
+  .hero-model-image{ height: 1.35em; }
+  .hero-logo{ margin-left: -0.09em; margin-right: -0.09em; } /* main desktop pull */
+}
+@media (min-width: 1440px){
+  .hero-model-image{ height: 1.50em; }
+  .hero-logo{ margin-left: -0.11em; margin-right: -0.11em; } /* ultrawide */
+}
+
+/* small phones: avoid header overlap */
+@media (max-width: 640px){
+  #home{ padding-top: 6rem; }
+}
+
+/* perf hints */
+.hero-title, .hero-model-image, .hero-cta,
+.toolset-card, .gallery-item, .pricing-card {
+  will-change: transform, opacity;
+}

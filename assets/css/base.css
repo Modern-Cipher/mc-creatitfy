@@ -1,0 +1,66 @@
+/* --- 1. THEME VARIABLES & GENERAL STYLES --- */
+:root, html[data-theme="dark"] {
+  --bg-color: #0A0A0A;
+  --text-color: #FFFFFF;
+  --text-color-muted: rgba(255, 255, 255, 0.7);
+  --icon-color: #FFFFFF;
+}
+html[data-theme="light"] {
+  --bg-color: #F5F5F7;
+  --text-color: #2D3748;
+  --text-color-muted: rgba(45, 55, 72, 0.7);
+  --icon-color: #2D3748;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+/* theme background */
+html[data-theme="dark"], 
+body[data-theme="dark"] {
+  background-color: #0A0A0A;
+}
+html[data-theme="light"], 
+body[data-theme="light"] {
+  background-color: #F5F5F7;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: transparent; /* show particles */
+  color: var(--text-color);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+html, body { height: 100%; }
+
+/* global particles wrapper */
+#tsparticles {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;              /* safe (not negative) */
+  pointer-events: none;    /* don't block clicks */
+}
+
+/* app sits above particles */
+#app { position: relative; z-index: 1; }
+
+/* --- Utility: smooth rendering of transform anim targets --- */
+.hero-title, .hero-model-image, .hero-cta,
+.toolset-card, .gallery-item, .pricing-card {
+  will-change: transform, opacity;
+}
+
+/* 🔧 AOS SAFEGUARD
+   Kapag naka-[data-aos] ang element pero hindi naka-init ang AOS,
+   default CSS ng AOS gagawing opacity:0/hidden.
+   Force-visible para hindi mawawala ang section labels/titles. */
+[data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+

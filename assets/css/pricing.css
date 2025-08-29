@@ -1,0 +1,70 @@
+/* --- 8. PRICING SECTION STYLES --- */
+.pricing-section { padding: 6rem 1rem; background-color: transparent; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+@media (min-width: 768px){ .pricing-grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1280px){ .pricing-grid{ grid-template-columns: repeat(4, 1fr); } }
+
+.pricing-card {
+  background-color: var(--card-bg, rgba(30, 30, 30, 0.5));
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.2));
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+
+  /* compose scroll + hover on the CARD CONTAINER */
+  --reveal-y: 0px; --reveal-scale: 1;
+  --hover-y: 0px;  --hover-scale: 1;
+  transform: translateY(calc(var(--reveal-y) + var(--hover-y)))
+             scale(calc(var(--reveal-scale) * var(--hover-scale)));
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  will-change: transform, box-shadow;
+
+  box-shadow: 0 12px 28px -20px rgba(0,0,0,.35);
+}
+html[data-theme="light"] .pricing-card {
+  --card-bg: rgba(255, 255, 255, 0.5);
+  --card-border: rgba(45, 55, 72, 0.2);
+}
+
+.pricing-card:hover, .pricing-card:focus-within {
+  --hover-y: -8px;
+  --hover-scale: 1.03;
+  box-shadow: 0 28px 60px -24px rgba(0,0,0,.45);
+}
+
+/* Highlighted card: accent glow only (pantay size by default) */
+.pricing-card.highlighted { border-color: #007BFF; }
+.pricing-card.highlighted .popular-badge {
+  position: absolute;
+  top: 1.5rem; right: -45px;
+  background-color: #007BFF; color: white;
+  padding: 0.25rem 3rem; font-weight: 700; font-size: 0.8rem;
+  transform: rotate(45deg); z-index: 2;
+}
+
+/* headings & price */
+.plan-name{ font-size: 1.25rem; font-weight: 700; color: var(--text-color); }
+.price{ display:flex; align-items:baseline; justify-content:center; font-weight:900; color:var(--text-color); margin:1rem 0; }
+.price-currency{ font-size: 1.5rem; align-self:flex-start; margin-top:.5rem; margin-right:.25rem; }
+.price-main{ font-size: 3.5rem; line-height:1; }
+.price-cents{ font-size: 1.5rem; }
+
+/* details */
+.description{ color: var(--text-color-muted); margin-bottom: 2rem; min-height: 50px; }
+.features{ list-style:none; padding:0; margin:0 0 2rem 0; text-align:left; flex-grow:1; }
+.features li{ display:flex; align-items:center; gap:.75rem; margin-bottom:1rem; color:var(--text-color); }
+.features i{ font-size:1.25rem; color:#007BFF; }
+.features i.ri-fire-fill{ color:#FF8C00; }
+
+@media (prefers-reduced-motion: reduce){
+  .pricing-card{ transition: none !important; }
+}

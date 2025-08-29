@@ -1,0 +1,107 @@
+/* --- 9. GALLERY SECTION STYLES --- */
+.gallery-section {
+  padding: 6rem 1rem;
+  position: relative;
+  z-index: 10;
+  background: transparent !important;
+}
+
+/* Masonry grid (desktop) */
+.gallery-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+  display: none;
+}
+@media (min-width: 768px){ .gallery-grid{ display:block; column-count:2; } }
+@media (min-width: 1024px){ .gallery-grid{ column-count:3; } }
+
+.gallery-item{
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+
+  /* compose scroll + hover on the CONTAINER itself */
+  --reveal-y: 0px; --reveal-scale: 1;
+  --hover-y: 0px;  --hover-scale: 1;
+  transform: translateY(calc(var(--reveal-y) + var(--hover-y)))
+             scale(calc(var(--reveal-scale) * var(--hover-scale)));
+  transition: transform .25s ease, box-shadow .25s ease;
+  will-change: transform, box-shadow;
+
+  box-shadow: 0 20px 40px -18px rgba(0,0,0,.35);
+}
+.gallery-item:hover, .gallery-item:focus-within{
+  --hover-y: -6px;
+  --hover-scale: 1.02;
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,.45);
+}
+
+.gi-inner{ position: relative; border-radius: 16px; overflow: hidden; }
+.gallery-item img{ width: 100%; height: auto; display:block; }
+
+/* Caption overlay */
+.gi-caption{
+  position: absolute; left:0; right:0; bottom:0;
+  padding: 14px 16px;
+  display:flex; align-items:center; gap:8px;
+  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
+  color: #fff; font-weight: 600;
+}
+.gi-caption i{ font-size: 1.1rem; }
+
+/* ---------- MOBILE CAROUSEL (uniform card size) ---------- */
+.gallery-carousel{ display:block; max-width: 100%; margin:0 auto; }
+@media (min-width:768px){ .gallery-carousel{ display:none; } }
+
+.swiper{ background: transparent !important; }
+.swiper-slide{ display:flex; align-items:center; justify-content:center; }
+
+/* Container of slide = lifts on hover */
+.slide-figure{
+  position: relative; width: 100%; max-width: 560px;
+  border-radius:16px; overflow:hidden;
+
+  --reveal-y: 0px; --reveal-scale: 1;
+  --hover-y: 0px;  --hover-scale: 1;
+  transform: translateY(calc(var(--reveal-y) + var(--hover-y)))
+             scale(calc(var(--reveal-scale) * var(--hover-scale)));
+  transition: transform .25s ease, box-shadow .25s ease;
+  will-change: transform, box-shadow;
+
+  box-shadow: 0 20px 40px -18px rgba(0,0,0,.35);
+}
+.slide-figure:hover, .slide-figure:focus-within{
+  --hover-y: -6px;
+  --hover-scale: 1.02;
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,.45);
+}
+
+.slide-inner{
+  position: relative; border-radius:16px; overflow:hidden;
+  aspect-ratio: 4 / 5; /* uniform size */
+}
+.slide-figure img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gi-caption--slide{ position:absolute; left:0; right:0; bottom:0; }
+
+/* Controls */
+.swiper-button-next, .swiper-button-prev{
+  color: var(--text-color) !important;
+  background-color: rgba(0,0,0,.3);
+  width: 50px !important; height:50px !important; border-radius:50%;
+  backdrop-filter: blur(2px);
+  transition: background-color .2s ease, transform .2s ease;
+}
+.swiper-button-next:hover, .swiper-button-prev:hover{
+  background-color: rgba(0,0,0,.5); transform: scale(1.05);
+}
+.swiper-button-next:after, .swiper-button-prev:after{ font-size: 1.5rem !important; }
+
+.swiper-pagination-bullet{ background-color: var(--text-color) !important; opacity: .5 !important; }
+.swiper-pagination-bullet-active{ opacity: 1 !important; background-color: #1E53A8 !important; }
+
+@media (prefers-reduced-motion: reduce){
+  .gallery-item, .slide-figure, .swiper-button-next, .swiper-button-prev{ transition: none !important; }
+}

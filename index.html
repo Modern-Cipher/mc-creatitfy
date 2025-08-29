@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREATITFY - AI Image & Video Generator</title>
+  <link rel="icon" href="assets/images/brand-logo-b.ico" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/toolset.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+    <link rel="stylesheet" href="assets/css/blogs.css">
+    <link rel="stylesheet" href="assets/css/tutorial.css">
+
+  <link rel="stylesheet" href="assets/css/pricing.css">
+  <link rel="stylesheet" href="assets/css/testimonials.css"><!-- NEW -->
+    <link rel="stylesheet" href="assets/css/faqs.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+</head>
+<body class="antialiased">
+
+  <!-- Particles -->
+  <div id="tsparticles" aria-hidden="true"></div>
+
+  <!-- Mobile Sidebar (unchanged navbar links) -->
+<!-- Mobile Sidebar Structure -->
+<aside id="mobile-sidebar" class="mobile-sidebar">
+  <div class="p-6 flex flex-col h-full">
+    <button id="sidebar-close-btn" class="sidebar-close-btn">
+      <i class="ri-close-line"></i>
+    </button>
+
+    <nav class="mt-10 flex flex-col gap-2">
+      <a href="#home" class="sidebar-link"><i class="ri-home-4-line"></i><span>Home</span></a>
+
+      <p class="sidebar-heading">APP</p>
+      <a href="#app-avatar" class="sidebar-sublink"><i class="ri-user-smile-line"></i><span>AI Avatar</span></a>
+      <a href="#app-text-to-image" class="sidebar-sublink"><i class="ri-image-edit-line"></i><span>Text to Image</span></a>
+      <a href="#app-image-to-video" class="sidebar-sublink"><i class="ri-film-line"></i><span>Image to Video</span></a>
+
+      <hr class="border-white/10 my-2">
+
+      <a href="#gallery" class="sidebar-link"><i class="ri-gallery-line"></i><span>Gallery</span></a>
+      <!-- <a href="#blogs" class="sidebar-link"><i class="ri-article-line"></i><span>Blogs</span></a> -->
+      <a href="#pricing" class="sidebar-link"><i class="ri-price-tag-3-line"></i><span>Pricing</span></a>
+      <a href="#faq" class="sidebar-link"><i class="ri-question-answer-line"></i><span>FAQ</span></a>
+      <a href="#tutorial" class="sidebar-link"><i class="ri-vidicon-line"></i><span>Tutorial</span></a>
+    </nav>
+
+    <!-- CTA buttons at the bottom -->
+    <div class="mt-auto pt-4">
+      <div class="grid gap-2">
+        <a href="#signin" class="btn-secondary w-full font-semibold py-3 rounded-lg text-center">Sign In</a>
+        <a href="#signup" class="btn-primary w-full text-white font-semibold py-3 rounded-lg text-center">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</aside>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div id="app">
+    <header class="fixed top-0 left-0 right-0 z-50 p-4">
+      <div class="container mx-auto max-w-7xl">
+        <div class="navbar-container w-full h-16 rounded-2xl flex items-center justify-between px-6">
+          <div class="text-2xl font-bold">CREATITFY</div>
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="#home" class="nav-link">Home</a>
+            <div class="dropdown">
+              <button class="nav-link dropdown-toggle">
+                <span>APP</span>
+                <i class="ri-arrow-down-s-line"></i>
+              </button>
+              <div class="dropdown-menu">
+                <div>
+                  <a href="#app-avatar" class="dropdown-item">AI Avatar</a>
+                  <a href="#app-text-to-image" class="dropdown-item">Text to Image</a>
+                  <a href="#app-image-to-video" class="dropdown-item">Image to Video</a>
+                </div>
+              </div>
+            </div>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="#blogs" class="nav-link">Blogs</a>
+            <a href="#tutorial" class="nav-link">Tutorial</a>
+             <a href="#pricing" class="nav-link">Pricing</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            
+          </nav>
+          <div class="flex items-center gap-2">
+            <button id="theme-switcher" class="theme-switcher-btn">
+              <i class="ri-sun-line theme-icon sun"></i>
+              <i class="ri-moon-line theme-icon moon"></i>
+            </button>
+            <button class="btn-secondary hidden sm:block font-semibold py-2 px-4 rounded-lg">Sign In</button>
+            <button class="btn-primary hidden sm:block text-white font-semibold py-2 px-5 rounded-lg">Sign Up</button>
+            <button id="hamburger-btn" class="lg:hidden w-10 h-10 flex items-center justify-center"><i class="ri-menu-3-line text-2xl"></i></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Render targets in NEW order -->
+    <main id="main-content"></main>            <!-- Hero -->
+    <div id="toolset-container"></div>         <!-- Toolset -->
+    <div id="gallery-container"></div>         <!-- Gallery (as is) -->
+    <div id="blogs-container"></div>           <!-- Blogs -->
+    <div id="tutorial-container"></div>        <!-- Tutorials -->
+    <div id="testimonials-container"></div>    <!-- NEW: Testimonials -->
+    <div id="pricing-container"></div>         <!-- Pricing -->
+    <div id="faq-container"></div>             <!-- FAQs (last) -->
+    <div id="footer-container"></div>
+  </div>
+
+  <!-- JS libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script type="module" src="controller/app.js"></script>
+</body>
+</html>
